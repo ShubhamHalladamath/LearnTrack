@@ -4,6 +4,7 @@ import { useAuth } from '../hooks/useAuth';
 import { useTheme } from '../hooks/useTheme';
 import { useToast } from '../hooks/useToast';
 import AnimatedLogo from '../components/AnimatedLogo';
+import SnowfallBackground from '../components/SnowfallBackground';
 
 export default function LoginPage() {
   const { hasUsers, login, register } = useAuth();
@@ -17,6 +18,14 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+
+  const handleCardMouseMove = (event) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    event.currentTarget.style.setProperty('--spot-x', `${x}px`);
+    event.currentTarget.style.setProperty('--spot-y', `${y}px`);
+  };
 
   const isRegister = mode === 'register';
 
@@ -52,8 +61,10 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-cream text-botanical-body flex flex-col">
-      <div className="flex items-center justify-end p-4 sm:p-6">
+    <div className="relative min-h-screen bg-cream text-botanical-body flex flex-col overflow-hidden">
+      <SnowfallBackground />
+
+      <div className="relative z-10 flex items-center justify-end p-4 sm:p-6">
         <button
           type="button"
           onClick={toggleTheme}
@@ -66,18 +77,23 @@ export default function LoginPage() {
         </button>
       </div>
 
-      <main className="flex-1 flex items-center justify-center px-4 pb-16 pt-2">
+      <main className="relative z-10 flex-1 flex items-center justify-center px-4 pb-16 pt-2">
         <div className="w-full flex flex-col items-center gap-7 sm:gap-8">
           <div className="text-center flex flex-col items-center gap-3 w-full max-w-2xl">
             <AnimatedLogo className="w-full" />
-            <p className="text-sm sm:text-base text-botanical-soft max-w-md leading-relaxed">
+            <p className="lt-login-subtitle-enter text-sm sm:text-base text-botanical-soft max-w-md leading-relaxed">
               {hasUsers
                 ? 'Sign in to open your personal study room.'
                 : 'Create your local account to begin your study archive.'}
             </p>
           </div>
 
-          <section className="lt-card w-full max-w-md p-6 sm:p-7 space-y-5 bg-cream-soft">
+          <section
+            onMouseMove={handleCardMouseMove}
+            className="lt-card lt-login-card-enter w-full max-w-md p-6 sm:p-7 space-y-5 bg-cream-soft/95 backdrop-blur-sm"
+          >
+            <div aria-hidden="true" className="lt-login-card-spotlight pointer-events-none absolute inset-0" />
+            <div className="relative z-10 space-y-5">
             <div className="grid grid-cols-2 rounded-control border border-sage-border bg-cream p-1">
               <button
                 type="button"
@@ -213,6 +229,7 @@ export default function LoginPage() {
                 Any existing playlists stored locally in SQLite will be assigned automatically to this first account.
               </p>
             )}
+            </div>
           </section>
         </div>
       </main>

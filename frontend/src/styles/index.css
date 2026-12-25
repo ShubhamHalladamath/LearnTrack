@@ -662,7 +662,9 @@ article {
   .lt-logo-wordmark-wrap,
   .lt-logo-sheen,
   .lt-rule-line,
-  .lt-rule-diamond {
+  .lt-rule-diamond,
+  .lt-login-card-enter,
+  .lt-login-subtitle-enter {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
@@ -673,6 +675,55 @@ article {
   }
   .lt-logo-sheen {
     display: none;
+  }
+}
+
+/* ============================================================================
+ * Login Page Card Entrance & Subtle Cursor Spotlight
+ * ============================================================================ */
+.lt-login-subtitle-enter {
+  animation: lt-rise-fade 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
+}
+
+.lt-login-card-enter {
+  animation: lt-card-rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+  position: relative;
+  overflow: hidden;
+}
+
+.lt-login-card-spotlight {
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 0%),
+    rgb(var(--c-primary) / 0.14),
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+
+.lt-login-card-enter:hover .lt-login-card-spotlight {
+  opacity: 1;
+}
+
+@keyframes lt-rise-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lt-card-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 
